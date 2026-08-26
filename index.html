@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f4f7f1">
-  <meta name="application-version" content="1.58">
+  <meta name="application-version" content="1.60">
   <meta name="license" content="CC BY">
   <meta name="description" content="気象庁アメダスの観測値と栽培期間の気象指標を見渡せるダッシュボード">
-  <title>栽培ダス V1.58 — 栽培気象ダッシュボード</title>
+  <title>栽培ダス V1.60 — 栽培気象ダッシュボード</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 
@@ -624,16 +624,16 @@ tbody tr:hover { background: #f6f8f2; }
   .brand-mark { width: 34px; height: 34px; padding: 6px; border-radius: 10px; }
   .brand b { font-size: 18px; }
   .brand small { display: none; }
-  .reference-date { flex: 1; padding-left: 10px; }
-  .reference-date-button { width: 100%; min-width: 0; gap: 6px; padding: 7px 6px; }
+  .reference-date { flex: 0 0 auto; width: auto; padding-left: 8px; }
+  .reference-date-button { width: 145px; min-width: 0; gap: 5px; padding: 7px 6px; }
   .reference-date-button small { font-size: 7px; letter-spacing: .04em; }
   .reference-date-button strong { font-size: clamp(12px, 4vw, 16px); }
-  .print-button { display: none; }
-  .top-actions { position: fixed; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 105; gap: 6px; }
-  .license-info-button { width: 102px; min-width: 0; height: 48px; gap: 4px; padding: 0 7px; border-color: #7da18b; background: rgba(239,246,232,.97); box-shadow: 0 8px 24px rgba(31,73,51,.15); font-size: 9px; }
+  .print-button { display: inline-flex; width: 44px; min-width: 44px; height: 44px; padding: 0; border-color: #7da18b; background: rgba(255,255,252,.96); box-shadow: 0 8px 24px rgba(31,73,51,.15); }
+  .top-actions { position: fixed; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 105; max-width: calc(100vw - 20px); gap: 5px; }
+  .license-info-button { width: 96px; min-width: 0; height: 48px; gap: 4px; padding: 0 6px; border-color: #7da18b; background: rgba(239,246,232,.97); box-shadow: 0 8px 24px rgba(31,73,51,.15); font-size: 9px; }
   .license-info-mark { font-size: 15px; }
   .license-info-button .button-label { display: grid; }
-  .refresh-button { min-width: 104px; height: 44px; padding-inline: 10px; border-color: #7da18b; background: rgba(255,255,252,.96); box-shadow: 0 8px 24px rgba(31,73,51,.16); }
+  .refresh-button { min-width: 98px; height: 44px; padding-inline: 8px; border-color: #7da18b; background: rgba(255,255,252,.96); box-shadow: 0 8px 24px rgba(31,73,51,.16); }
   .home-button { width: 44px; height: 44px; border-color: #155b45; box-shadow: 0 8px 24px rgba(31,73,51,.18); }
   .app-shell { padding: 27px 15px 25px; }
   .dashboard-head { display: block; }
@@ -716,7 +716,7 @@ tbody tr:hover { background: #f6f8f2; }
   .detail-summary-strip > div:nth-child(2) { border-right: 0; }
   .detail-summary-strip > div:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid #e2e7de; border-right: 0; }
   .detail-summary-strip p { white-space: normal; }
-  .detail-overview { grid-template-columns: 1fr; }
+  .detail-overview, .detail-overview.comparing { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
   .detail-modal.cultivation-mode .detail-overview { grid-template-columns: 1fr; }
   .detail-title-compact { min-height: 84px; }
   .detail-metric-select select { min-width: 0; }
@@ -731,9 +731,10 @@ tbody tr:hover { background: #f6f8f2; }
   .detail-period-controls::-webkit-scrollbar { display: none; }
   .detail-period-controls .period-switch { flex: 0 0 auto; }
   .detail-period-controls .date-control { width: auto; min-width: 205px; flex: 0 0 205px; }
-  .compare-inline-settings { width: 100%; }
-  .compare-setting { width: 100%; }
-  .compare-setting select { min-width: 0; flex: 1; }
+  .compare-inline-settings { min-width: 0; width: 100%; }
+  .compare-setting { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 9px 10px; }
+  .compare-setting select { width: 100%; min-width: 0; max-width: none; }
+  .compare-map-button { grid-column: 1 / -1; width: 100%; min-height: 40px; }
   .cultivation-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 13px 15px; }
   .cultivation-settings-intro { grid-column: 1 / -1; }
   .cultivation-analysis { padding-inline: 12px; }
@@ -884,7 +885,7 @@ tbody tr:hover { background: #f6f8f2; }
     <div class="brand-zone">
       <button class="brand" id="aboutOpen" type="button" aria-label="栽培ダスについて" aria-haspopup="dialog" aria-controls="aboutModal">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><b>栽培ダス</b><small>CULTIVATION WEATHER VIEW · V1.58</small></span>
+        <span><b>栽培ダス</b><small>CULTIVATION WEATHER VIEW · V1.60</small></span>
       </button>
       <div class="reference-date" id="referenceDateControl">
         <button class="reference-date-button" id="referenceDateButton" type="button" aria-label="今日として扱う日を変更" aria-describedby="referenceDateHint" aria-haspopup="dialog" aria-controls="referenceDateModal">
@@ -1978,7 +1979,7 @@ tbody tr:hover { background: #f6f8f2; }
     throw new Error('対応していないデータ要求です');
   }
 
-  globalThis.SaibaiDasStandalone = { request, version: '1.58' };
+  globalThis.SaibaiDasStandalone = { request, version: '1.60' };
 }());
 
 </script>
