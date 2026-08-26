@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f4f7f1">
-  <meta name="application-version" content="1.55">
+  <meta name="application-version" content="1.58">
   <meta name="license" content="CC BY">
   <meta name="description" content="気象庁アメダスの観測値と栽培期間の気象指標を見渡せるダッシュボード">
-  <title>栽培ダス V1.55 — 栽培気象ダッシュボード</title>
+  <title>栽培ダス V1.58 — 栽培気象ダッシュボード</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 
@@ -117,10 +117,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .print-button { display: flex; align-items: center; justify-content: center; gap: 7px; height: 48px; padding: 0 15px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,252,.82); color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; transition: .2s ease; }
 .print-button:hover { border-color: #a8b9ae; background: white; box-shadow: 0 8px 20px rgba(36,56,44,.07); transform: translateY(-1px); }
 .print-button svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.license-info-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 48px; padding: 0 15px; border: 1px solid #9fb7a8; border-radius: 13px; background: rgba(239,246,232,.88); color: var(--green); font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: .2s ease; }
+.license-info-button { width: 116px; height: 52px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #9fb7a8; border-radius: 13px; background: rgba(239,246,232,.88); color: var(--green); font-size: 11px; font-weight: 700; line-height: 1.15; cursor: pointer; transition: .2s ease; }
 .license-info-button:hover { border-color: var(--green-2); background: #fff; box-shadow: 0 8px 20px rgba(36,56,44,.08); transform: translateY(-1px); }
 .license-info-button:focus-visible { outline: 3px solid rgba(86,177,130,.3); outline-offset: 3px; }
 .license-info-mark { font: 700 17px/1 "Noto Sans JP", sans-serif; }
+.license-info-button .button-label { display: grid; gap: 2px; text-align: left; white-space: nowrap; }
+.license-info-button .button-label span { display: block; }
 
 .app-shell { max-width: 1460px; margin: 0 auto; padding: 30px clamp(22px, 4vw, 70px) 24px; }
 .dashboard-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 19px; }
@@ -274,6 +276,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .station-search svg { width: 18px; fill: none; stroke: #6a7870; stroke-width: 1.8; }
 .station-search input { min-width: 0; flex: 1; border: 0; outline: 0; font-size: 12px; background: transparent; }
 .station-search kbd { padding: 4px 7px; border: 1px solid #e3e7df; border-radius: 6px; color: #8a948f; background: #f6f7f3; font: 9px "DM Mono", monospace; }
+.current-location-button { min-height: 46px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid #e3b2ad; border-radius: 13px; background: #fff8f6; color: #a93434; font-size: 11px; font-weight: 700; cursor: pointer; transition: .2s ease; }
+.current-location-button:hover { border-color: #d66a61; background: #fff; box-shadow: 0 7px 17px rgba(157,51,47,.1); transform: translateY(-1px); }
+.current-location-button:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: none; }
+.current-location-symbol { color: #d43f3f; font-size: 17px; line-height: 1; text-shadow: 0 1px 0 #fff; }
+.location-status { flex: 0 1 245px; min-width: 130px; margin: 0; color: #66746d; font-size: 9px; line-height: 1.55; }
+.location-status.success { color: #1f674b; font-weight: 600; }
+.location-status.error { color: #9c4a3d; }
 .station-content { height: min(570px, calc(100vh - 260px)); display: grid; grid-template-columns: 1fr 300px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .map-wrap { position: relative; min-height: 0; height: 100%; background: #dfe8df; overflow: hidden; }
 #stationMap { position: absolute; inset: 0; background: #dfe8df; touch-action: none; }
@@ -281,6 +290,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .map-legend span { display: flex; align-items: center; gap: 5px; }
 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green-2); }
 .dot.selected { width: 9px; height: 9px; background: var(--orange); box-shadow: 0 0 0 3px rgba(232,117,61,.18); }
+.current-location-key { color: #d43f3f; font-size: 13px; line-height: 1; text-shadow: 0 1px 0 #fff; }
+.current-location-marker { border: 0 !important; background: transparent !important; }
+.current-location-marker span { width: 34px; height: 34px; display: grid; place-items: center; color: #d73535; font-size: 28px; line-height: 1; text-shadow: 0 0 2px #fff, 0 1px 4px rgba(91,20,20,.45); filter: drop-shadow(0 2px 3px rgba(91,20,20,.25)); }
 .map-loading { position: absolute; inset: 0; z-index: 700; display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(239,243,236,.85); color: var(--muted); font-size: 11px; transition: .25s ease; }
 .map-loading.hidden { opacity: 0; pointer-events: none; }
 .spinner { width: 20px; height: 20px; border: 2px solid #c8d2ca; border-top-color: var(--green); border-radius: 50%; animation: spin .8s linear infinite; }
@@ -290,16 +302,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .result-title b { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 8px; color: var(--green); background: var(--lime); font: 500 9px "DM Mono", monospace; }
 .station-list { min-height: 0; overflow: auto; flex: 1; padding: 0 9px 12px; }
 .station-item { width: 100%; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 11px 10px; border: 0; border-bottom: 1px solid #edf0ea; border-radius: 9px; background: transparent; text-align: left; cursor: pointer; }
-.station-item:hover, .station-item.active { background: #eef4e8; }
+.station-item:hover { background: #eef4e8; }
+.station-item.active { background: #fff1e7; box-shadow: inset 4px 0 0 var(--orange); }
+.station-item.active .mini-pin { color: #b9522e; background: #f9d9c7; }
 .station-item .mini-pin { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: var(--green); background: #e3ecd9; font-size: 12px; }
 .station-item strong { display: block; font-size: 11px; }
 .station-item small { display: block; margin-top: 3px; color: var(--muted); font: 8px "DM Mono", monospace; }
 .station-item > span:last-child { color: #98a29c; font-size: 15px; }
 .station-confirm { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 28px; }
-.station-confirm > div { display: flex; align-items: baseline; gap: 10px; }
-.station-confirm small { color: var(--muted); font-size: 9px; }
-.station-confirm strong { font-size: 17px; }
-.station-confirm span { color: var(--muted); font: 8px "DM Mono", monospace; }
+.station-confirm > div { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "label name" "meta meta"; align-items: center; gap: 5px 10px; padding: 9px 13px; border: 1px solid #ecc7b0; border-radius: 13px; background: #fff8f2; box-shadow: 0 5px 14px rgba(124,65,38,.07); }
+.station-confirm small { grid-area: label; display: inline-flex; align-items: center; min-height: 23px; padding: 3px 7px; border-radius: 7px; background: #f9ddcc; color: #a94829; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.station-confirm strong { grid-area: name; min-width: 0; color: #172d24; font-size: 20px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.station-confirm > div > span { grid-area: meta; min-width: 0; color: #65736c; font: 8px "DM Mono", monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .primary-button { border: 0; border-radius: 12px; padding: 13px 18px; background: var(--green); color: white; font-size: 11px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 17px rgba(29,92,69,.18); }
 .primary-button span { margin-left: 16px; color: #cfe6d7; font-size: 14px; }
 
@@ -557,6 +571,17 @@ tbody tr:hover { background: #f6f8f2; }
 @keyframes bars { to { height: 30%; opacity: .55; } }
 
 @media (max-width: 1180px) {
+  .topbar { padding-inline: clamp(16px, 2vw, 24px); }
+  .brand-zone { gap: 14px; }
+  .brand small { display: none; }
+  .reference-date { padding-left: 12px; }
+  .reference-date-button { min-width: 150px; gap: 7px; padding-inline: 8px; }
+  .reference-date-button strong { font-size: 16px; }
+  .top-actions { gap: 6px; }
+  .license-info-button { width: 108px; padding-inline: 8px; }
+  .print-button { width: 48px; padding: 0; }
+  .print-button span { display: none; }
+  .refresh-button { min-width: 102px; padding-inline: 10px; }
   .detail-dashboard-head { display: block; }
   .station-heading.compact { margin-bottom: 10px; }
   .detail-controls { justify-content: flex-start; }
@@ -593,7 +618,7 @@ tbody tr:hover { background: #f6f8f2; }
 }
 
 @media (max-width: 720px) {
-  .topbar { height: 70px; padding: 0 16px; }
+  .topbar { height: 70px; padding: 0 16px; background: rgba(248,249,244,.96); backdrop-filter: none; }
   .brand-zone { width: 100%; gap: 10px; }
   .brand { flex: 0 0 auto; gap: 9px; }
   .brand-mark { width: 34px; height: 34px; padding: 6px; border-radius: 10px; }
@@ -605,9 +630,9 @@ tbody tr:hover { background: #f6f8f2; }
   .reference-date-button strong { font-size: clamp(12px, 4vw, 16px); }
   .print-button { display: none; }
   .top-actions { position: fixed; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 105; gap: 6px; }
-  .license-info-button { width: auto; min-width: 0; height: 44px; gap: 4px; padding: 0 8px; border-color: #7da18b; background: rgba(239,246,232,.97); box-shadow: 0 8px 24px rgba(31,73,51,.15); font-size: 9px; }
+  .license-info-button { width: 102px; min-width: 0; height: 48px; gap: 4px; padding: 0 7px; border-color: #7da18b; background: rgba(239,246,232,.97); box-shadow: 0 8px 24px rgba(31,73,51,.15); font-size: 9px; }
   .license-info-mark { font-size: 15px; }
-  .license-info-button .button-label { display: inline; }
+  .license-info-button .button-label { display: grid; }
   .refresh-button { min-width: 104px; height: 44px; padding-inline: 10px; border-color: #7da18b; background: rgba(255,255,252,.96); box-shadow: 0 8px 24px rgba(31,73,51,.16); }
   .home-button { width: 44px; height: 44px; border-color: #155b45; box-shadow: 0 8px 24px rgba(31,73,51,.18); }
   .app-shell { padding: 27px 15px 25px; }
@@ -669,15 +694,17 @@ tbody tr:hover { background: #f6f8f2; }
   .station-modal { overflow: hidden; }
   .station-panel { width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh; min-height: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; overflow: hidden; }
   .modal-head { padding: 20px 18px 15px; }
-  .station-tools { padding: 0 18px 15px; }
+  .station-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 0 18px 15px; }
   .station-search kbd { display: none; }
+  .current-location-button { min-height: 46px; padding-inline: 12px; }
+  .location-status { grid-column: 1 / -1; min-width: 0; }
   .station-content { flex: 1 1 auto; height: auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
   .map-wrap { flex: 1 1 auto; min-height: min(280px, 43dvh); height: auto; }
   .station-results { flex: 0 1 min(170px, 23dvh); min-height: 88px; max-height: min(180px, 24dvh); border-top: 1px solid var(--line); }
   .station-confirm { position: sticky; bottom: 0; z-index: 1200; min-height: 70px; flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(248,250,245,.98); box-shadow: 0 -8px 24px rgba(31,54,42,.1); }
-  .station-confirm > div { display: block; min-width: 0; }
-  .station-confirm small, .station-confirm span { display: block; margin: 3px 0; }
-  .station-confirm strong, .station-confirm > div > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .station-confirm > div { padding: 7px 9px; }
+  .station-confirm small { display: inline-flex; margin: 0; }
+  .station-confirm strong, .station-confirm > div > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .primary-button { min-height: 48px; padding: 12px 13px; white-space: nowrap; }
   .primary-button span { display: none; }
   .detail-modal { top: 70px; }
@@ -729,11 +756,13 @@ tbody tr:hover { background: #f6f8f2; }
   .modal-head h2 { margin-top: 0; font-size: 20px; }
   .station-tools { padding: 0 16px 8px; }
   .station-search { height: 42px; }
+  .current-location-button { min-height: 42px; }
+  .location-status { display: none; }
   .map-wrap { min-height: min(190px, 32dvh); }
   .station-results { flex-basis: min(100px, 18dvh); min-height: 64px; max-height: 100px; }
   .station-confirm { min-height: 62px; padding-top: 7px; }
-  .station-confirm small, .station-confirm > div > span { display: none; }
-  .station-confirm strong { font-size: 14px; }
+  .station-confirm > div > span { display: none; }
+  .station-confirm strong { font-size: 16px; }
 }
 
 @media print {
@@ -855,13 +884,13 @@ tbody tr:hover { background: #f6f8f2; }
     <div class="brand-zone">
       <button class="brand" id="aboutOpen" type="button" aria-label="栽培ダスについて" aria-haspopup="dialog" aria-controls="aboutModal">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><b>栽培ダス</b><small>CULTIVATION WEATHER VIEW · V1.55</small></span>
+        <span><b>栽培ダス</b><small>CULTIVATION WEATHER VIEW · V1.58</small></span>
       </button>
       <div class="reference-date" id="referenceDateControl">
         <button class="reference-date-button" id="referenceDateButton" type="button" aria-label="今日として扱う日を変更" aria-describedby="referenceDateHint" aria-haspopup="dialog" aria-controls="referenceDateModal">
           <span>
             <small id="referenceDateCaption">今日として扱う日</small>
-            <strong id="referenceDateLabel">----年--月--日</strong>
+            <strong id="referenceDateLabel">----/--/--</strong>
           </span>
           <i aria-hidden="true">⌄</i>
         </button>
@@ -871,7 +900,7 @@ tbody tr:hover { background: #f6f8f2; }
 
     <div class="top-actions">
       <button class="license-info-button" id="licenseInfoButton" type="button" aria-label="外部通信・ライセンスを表示" aria-haspopup="dialog" aria-controls="licenseModal" title="外部通信・ライセンス">
-        <span class="license-info-mark" aria-hidden="true">ⓘ</span><span class="button-label">外部通信・ライセンス</span>
+        <span class="license-info-mark" aria-hidden="true">ⓘ</span><span class="button-label"><span>外部通信・</span><span>ライセンス</span></span>
       </button>
       <button class="print-button" id="printButton" type="button" aria-label="現在の表示を印刷" title="現在の表示を印刷">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/><path d="M17.5 12h.01"/></svg>
@@ -1123,10 +1152,11 @@ tbody tr:hover { background: #f6f8f2; }
           </section>
 
           <section class="license-section">
-            <h3><span aria-hidden="true">端</span>CSV・端末内の保存</h3>
-            <p>外部の公開CSVは取得していません。「CSVで保存」は、画面に読み込んだ観測値から利用端末内でCSVを生成する機能で、CSVを外部へ送信しません。</p>
+            <h3><span aria-hidden="true">端</span>現在地・CSV・端末内の保存</h3>
+            <p>「現在地を表示」を使った場合は、ブラウザーから受け取った緯度・経度・精度を、地図の赤い星と近い観測所の距離計算に端末内で一時利用します。緯度・経度は保存せず、栽培ダスから外部へ送信しません。「CSVで保存」も端末内でCSVを生成します。</p>
             <ul class="license-list">
-              <li>選択した地点、比較地点、栽培期間、基準温度、低温判定をブラウザー内に保存</li>
+              <li>選択した観測所ID、比較地点、栽培期間、基準温度、低温判定をブラウザー内に保存</li>
+              <li>現在地の緯度・経度・精度は、画面を閉じた後の利用のために保存しません</li>
               <li>栽培ダス本体の詳しい利用条件は、下記の「栽培ダスのライセンス」を参照</li>
             </ul>
           </section>
@@ -1147,7 +1177,7 @@ tbody tr:hover { background: #f6f8f2; }
             </div>
           </section>
         </div>
-        <p class="license-footnote">確認日：2026年8月19日。この表示は利用条件の要点を分かりやすくまとめたものです。正確な条件と最新情報は、各提供元のリンク先を確認してください。</p>
+        <p class="license-footnote">確認日：2026年8月27日。この表示は利用条件の要点を分かりやすくまとめたものです。正確な条件と最新情報は、各提供元のリンク先を確認してください。</p>
       </div>
     </article>
   </div>
@@ -1167,11 +1197,13 @@ tbody tr:hover { background: #f6f8f2; }
           <input id="stationSearch" type="search" placeholder="地名・観測所名で検索（例：札幌）" autocomplete="off">
           <kbd>⌘ K</kbd>
         </label>
+        <button class="current-location-button" id="currentLocationButton" type="button" aria-describedby="locationStatus"><span class="current-location-symbol" aria-hidden="true">★</span><span id="currentLocationButtonLabel">現在地を表示</span></button>
+        <p class="location-status" id="locationStatus" role="status" aria-live="polite">現在地が使えない場合は、日本地図を拡大して選べます。</p>
       </div>
       <div class="station-content">
         <div class="map-wrap">
           <div id="stationMap" aria-label="観測地点選択地図"></div>
-          <div class="map-legend"><span><i class="dot normal"></i>観測所</span><span><i class="dot selected"></i>選択中</span></div>
+          <div class="map-legend"><span><i class="dot normal"></i>観測所</span><span><i class="dot selected"></i>選択中</span><span><i class="current-location-key" aria-hidden="true">★</i>現在地</span></div>
           <div class="map-loading" id="mapLoading"><span class="spinner"></span>観測地点を読み込んでいます</div>
         </div>
         <aside class="station-results">
@@ -1180,7 +1212,7 @@ tbody tr:hover { background: #f6f8f2; }
         </aside>
       </div>
       <div class="station-confirm">
-        <div><small>選択中</small><strong id="selectedStationName">東京</strong><span id="selectedStationMeta">北緯 35.69° · 東経 139.75°</span></div>
+        <div><small>選択中の観測所</small><strong id="selectedStationName">東京</strong><span id="selectedStationMeta">北緯 35.69° · 東経 139.75°</span></div>
         <button id="stationConfirm" class="primary-button" type="button">この地点を表示 <span>→</span></button>
       </div>
     </div>
@@ -1946,7 +1978,7 @@ tbody tr:hover { background: #f6f8f2; }
     throw new Error('対応していないデータ要求です');
   }
 
-  globalThis.SaibaiDasStandalone = { request, version: '1.55' };
+  globalThis.SaibaiDasStandalone = { request, version: '1.58' };
 }());
 
 </script>
@@ -1988,6 +2020,12 @@ const state = {
   station: null,
   pendingStation: null,
   stationSelectionTarget: 'primary',
+  startupStationSelection: false,
+  initialWeatherLoaded: false,
+  userLocation: null,
+  nearbyStationMode: 'map',
+  locationPermissionChecked: false,
+  locationLayer: null,
   period: 'week',
   referenceDate: null,
   anchor: new Date(),
@@ -2072,11 +2110,18 @@ function referenceDateText(value) {
   }).format(date);
 }
 
+function referenceDateCompactText(value) {
+  const date = localDate(value);
+  if (!date || Number.isNaN(date.getTime())) return '----/--/--';
+  const weekday = ['日', '月', '火', '水', '木', '金', '土'][date.getDay()];
+  return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}${weekday}`;
+}
+
 function updateReferenceDateControl() {
   const reference = referenceToday();
   const actual = actualToday();
   const simulated = !isActualReferenceDate();
-  $('#referenceDateLabel').textContent = referenceDateText(reference);
+  $('#referenceDateLabel').textContent = referenceDateCompactText(reference);
   $('#referenceDateCaption').textContent = simulated ? 'この日を今日として表示中' : '今日';
   $('#referenceDateControl').classList.toggle('simulated', simulated);
   $('#referenceDateButton').setAttribute('aria-label', `${referenceDateText(reference)}を今日として表示中。日付を変更`);
@@ -3760,28 +3805,41 @@ function applyCustomRange(prefix) {
   loadWeather();
 }
 
-function openStationModal(target = 'primary') {
+function openStationModal(target = 'primary', options = {}) {
   state.stationSelectionTarget = target === 'compare' ? 'compare' : 'primary';
+  state.startupStationSelection = state.stationSelectionTarget === 'primary' && options.startup === true;
   $('#stationModal').hidden = false;
   updateBodyLock();
   $('#stationSearch').value = '';
   state.pendingStation = state.stationSelectionTarget === 'compare' ? state.compareStation : state.station;
-  $('#stationModalTitle').textContent = state.stationSelectionTarget === 'compare' ? '比較する観測地点を選ぶ' : '観測地点を選ぶ';
+  $('#stationModalTitle').textContent = state.stationSelectionTarget === 'compare'
+    ? '比較する観測地点を選ぶ'
+    : state.startupStationSelection ? '観測地点を選んで栽培ダスを始める' : '観測地点を選ぶ';
   $('#stationConfirm').innerHTML = state.stationSelectionTarget === 'compare' ? 'この地点と比較 <span>→</span>' : 'この地点を表示 <span>→</span>';
+  $('#stationClose').hidden = state.startupStationSelection;
   updatePendingStation();
   requestAnimationFrame(() => {
     if (!state.map) initMap();
     else {
       state.map.invalidateSize();
-      state.map.setView([state.pendingStation.lat, state.pendingStation.lon], Math.max(state.map.getZoom(), 8));
+      if (state.startupStationSelection && !state.userLocation) showJapanOverview(false);
+      else if (state.userLocation && state.nearbyStationMode === 'location') showCurrentLocationArea(false);
+      else state.map.setView([state.pendingStation.lat, state.pendingStation.lon], Math.max(state.map.getZoom(), 8));
       renderMapLabels();
       renderNearbyStations();
     }
-    $('#stationSearch').focus();
+    if (state.startupStationSelection) {
+      prepareStartupLocation();
+      $('#currentLocationButton').focus();
+    } else $('#stationSearch').focus();
   });
 }
 
 function closeStationModal() {
+  if (state.startupStationSelection && !state.initialWeatherLoaded) {
+    toast('観測地点を選んで「この地点を表示」を押してください');
+    return;
+  }
   $('#stationModal').hidden = true;
   updateBodyLock();
 }
@@ -3814,13 +3872,135 @@ function closeLicenseModal() {
   $('#licenseInfoButton').focus();
 }
 
+function setLocationStatus(message, type = '') {
+  const element = $('#locationStatus');
+  element.textContent = message;
+  element.className = `location-status${type ? ` ${type}` : ''}`;
+}
+
+function setLocationButtonLoading(active) {
+  $('#currentLocationButton').disabled = active;
+  $('#currentLocationButtonLabel').textContent = active ? '現在地を確認中' : state.userLocation ? '現在地を再取得' : '現在地を表示';
+}
+
+function showJapanOverview(animate = true) {
+  if (!state.map) return;
+  state.nearbyStationMode = 'map';
+  const japanBounds = L.latLngBounds([[23.8, 122.4], [45.8, 146.2]]);
+  const options = { padding: [24, 24], maxZoom: 5, animate, duration: animate ? .55 : 0 };
+  if (animate) state.map.flyToBounds(japanBounds, options);
+  else state.map.fitBounds(japanBounds, options);
+  renderMapLabels();
+  renderNearbyStations();
+}
+
+function locationAccuracyText(accuracy) {
+  const meters = Math.max(0, Number(accuracy) || 0);
+  if (meters < 1000) return `精度 約±${Math.max(10, Math.round(meters / 10) * 10)} m`;
+  return `精度 約±${(meters / 1000).toFixed(meters < 10000 ? 1 : 0)} km`;
+}
+
+async function prepareStartupLocation() {
+  if (state.userLocation) {
+    showCurrentLocationArea(false);
+    setLocationStatus(`赤い★が現在地です（${locationAccuracyText(state.userLocation.accuracy)}）。`, 'success');
+    return;
+  }
+  if (state.locationPermissionChecked) return;
+  state.locationPermissionChecked = true;
+  if (!navigator.geolocation) {
+    setLocationStatus('このブラウザーでは現在地を取得できません。日本地図から選んでください。', 'error');
+    return;
+  }
+  if (!navigator.permissions?.query) {
+    setLocationStatus('「現在地を表示」を押すと、周辺の観測所6地点を表示します。');
+    return;
+  }
+  try {
+    const permission = await navigator.permissions.query({ name: 'geolocation' });
+    if (permission.state === 'granted') requestCurrentLocation();
+    else if (permission.state === 'denied') setLocationStatus('現在地の利用がブラウザーで禁止されています。日本地図から選んでください。', 'error');
+    else setLocationStatus('「現在地を表示」を押すと、周辺の観測所6地点を表示します。');
+  } catch {
+    setLocationStatus('「現在地を表示」を押すと、周辺の観測所6地点を表示します。');
+  }
+}
+
+function requestCurrentLocation() {
+  if (!navigator.geolocation) {
+    setLocationStatus('このブラウザーでは現在地を取得できません。日本地図から選んでください。', 'error');
+    return;
+  }
+  setLocationButtonLoading(true);
+  setLocationStatus('現在地を確認しています。ブラウザーの確認が出たら許可してください。');
+  navigator.geolocation.getCurrentPosition(
+    showUserLocation,
+    (error) => {
+      setLocationButtonLoading(false);
+      const messages = {
+        1: '現在地の利用が許可されませんでした。日本地図から選んでください。',
+        2: '現在地を確認できませんでした。日本地図から選んでください。',
+        3: '現在地の確認が時間内に終わりませんでした。日本地図から選んでください。',
+      };
+      setLocationStatus(messages[error?.code] || '現在地を取得できませんでした。日本地図から選んでください。', 'error');
+      if (!state.userLocation && state.startupStationSelection) showJapanOverview(true);
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 },
+  );
+}
+
+function showUserLocation(position) {
+  const lat = Number(position?.coords?.latitude);
+  const lng = Number(position?.coords?.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+    setLocationButtonLoading(false);
+    setLocationStatus('現在地の座標を読み取れませんでした。日本地図から選んでください。', 'error');
+    return;
+  }
+  state.userLocation = { lat, lng, accuracy: Math.max(0, Number(position.coords.accuracy) || 0) };
+  state.nearbyStationMode = 'location';
+  state.locationLayer?.clearLayers();
+  if (state.locationLayer) {
+    if (state.userLocation.accuracy > 0) {
+      L.circle([lat, lng], {
+        radius: state.userLocation.accuracy,
+        color: '#d94848', weight: 1.5, opacity: .62,
+        fillColor: '#ef7770', fillOpacity: .1,
+        interactive: false,
+      }).addTo(state.locationLayer);
+    }
+    const icon = L.divIcon({ className: 'current-location-marker', html: '<span aria-hidden="true">★</span>', iconSize: [34, 34], iconAnchor: [17, 17] });
+    L.marker([lat, lng], { icon, keyboard: false, interactive: false, zIndexOffset: 1000 })
+      .bindTooltip(`現在地（${escapeHtml(locationAccuracyText(state.userLocation.accuracy))}）`, { direction: 'top', offset: [0, -16] })
+      .addTo(state.locationLayer);
+  }
+  const candidates = nearestStationsToLocation(state.userLocation, 6);
+  const recommended = candidates.find((station) => stationCapability(station) !== '降水量のみ') || candidates[0];
+  if (recommended) selectPendingStation(recommended, false);
+  showCurrentLocationArea(true);
+  setLocationButtonLoading(false);
+  setLocationStatus(`赤い★が現在地です。近い観測所6地点を表示中（${locationAccuracyText(state.userLocation.accuracy)}）。`, 'success');
+}
+
+function showCurrentLocationArea(animate = true) {
+  if (!state.map || !state.userLocation) return;
+  state.nearbyStationMode = 'location';
+  const candidates = nearestStationsToLocation(state.userLocation, 6);
+  const points = [[state.userLocation.lat, state.userLocation.lng], ...candidates.map((station) => [station.lat, station.lon])];
+  if (points.length > 1) {
+    state.map.fitBounds(L.latLngBounds(points), { padding: [46, 46], maxZoom: 10, animate, duration: animate ? .6 : 0 });
+  } else state.map.setView([state.userLocation.lat, state.userLocation.lng], 9);
+  renderMapLabels();
+  renderNearbyStations();
+}
+
 function initMap() {
   if (typeof L === 'undefined') {
     $('#mapLoading').innerHTML = '地図ライブラリを読み込めませんでした。検索一覧をご利用ください。';
     renderStationList(state.stations.slice(0, 30), '観測所一覧');
     return;
   }
-  state.map = L.map('stationMap', { minZoom: 5, maxZoom: 14, preferCanvas: true, zoomControl: true, tapTolerance: 20 }).setView([37.2, 137.1], 5);
+  state.map = L.map('stationMap', { minZoom: 4, maxZoom: 14, zoomSnap: .25, preferCanvas: true, zoomControl: true, tapTolerance: 20 }).setView([35.2, 135.5], 4.5);
   const tileUrl = globalThis.SaibaiDasStandalone
     ? 'https://cyberjapandata.gsi.go.jp/xyz/blank/{z}/{x}/{y}.png'
     : '/tiles/{z}/{x}/{y}.png?style=blank-v1';
@@ -3830,6 +4010,7 @@ function initMap() {
   }).addTo(state.map);
   state.markerLayer = L.layerGroup().addTo(state.map);
   state.labelLayer = L.layerGroup().addTo(state.map);
+  state.locationLayer = L.layerGroup().addTo(state.map);
 
   state.stations.forEach((station) => {
     const selected = station.id === state.pendingStation?.id;
@@ -3843,11 +4024,14 @@ function initMap() {
     const station = nearestStationAtMapPoint(event.containerPoint, 30);
     if (station) selectPendingStation(station, false);
   });
+  state.map.on('dragstart', () => { state.nearbyStationMode = 'map'; });
   state.map.on('moveend zoomend', () => {
     renderMapLabels();
     if (!$('#stationSearch').value.trim()) renderNearbyStations();
   });
-  state.map.setView([state.pendingStation.lat, state.pendingStation.lon], 8);
+  if (state.startupStationSelection && !state.userLocation) showJapanOverview(false);
+  else if (state.userLocation && state.nearbyStationMode === 'location') showCurrentLocationArea(false);
+  else state.map.setView([state.pendingStation.lat, state.pendingStation.lon], 8);
   renderMapLabels();
   renderNearbyStations();
   $('#mapLoading').classList.add('hidden');
@@ -3912,20 +4096,50 @@ function renderMapLabels() {
   });
 }
 
+function geographicDistanceKm(first, second) {
+  const firstLat = Number(first?.lat);
+  const firstLng = Number(first?.lng ?? first?.lon);
+  const secondLat = Number(second?.lat);
+  const secondLng = Number(second?.lng ?? second?.lon);
+  if (![firstLat, firstLng, secondLat, secondLng].every(Number.isFinite)) return Infinity;
+  const toRadians = (value) => value * Math.PI / 180;
+  const deltaLat = toRadians(secondLat - firstLat);
+  const deltaLng = toRadians(secondLng - firstLng);
+  const a = Math.sin(deltaLat / 2) ** 2
+    + Math.cos(toRadians(firstLat)) * Math.cos(toRadians(secondLat)) * Math.sin(deltaLng / 2) ** 2;
+  return 6371.0088 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 function stationDistance(station, center) {
-  const lat = (station.lat - center.lat) * 111;
-  const lon = (station.lon - center.lng) * 91;
-  return Math.hypot(lat, lon);
+  return geographicDistanceKm(station, center);
+}
+
+function nearestStationsToLocation(location, count = 6) {
+  return state.stations
+    .filter((station) => Number.isFinite(Number(station.lat)) && Number.isFinite(Number(station.lon)))
+    .sort((a, b) => geographicDistanceKm(a, location) - geographicDistanceKm(b, location))
+    .slice(0, count);
+}
+
+function formatStationDistance(distanceKm) {
+  if (!Number.isFinite(distanceKm)) return '';
+  if (distanceKm < 1) return `${Math.max(10, Math.round(distanceKm * 1000 / 10) * 10)} m`;
+  if (distanceKm < 10) return `${distanceKm.toFixed(1)} km`;
+  return `${Math.round(distanceKm)} km`;
 }
 
 function renderNearbyStations() {
   if (!state.map) return;
+  if (state.nearbyStationMode === 'location' && state.userLocation) {
+    renderStationList(nearestStationsToLocation(state.userLocation, 6), '現在地から近い観測所', state.userLocation);
+    return;
+  }
   const center = state.map.getCenter();
   const visible = state.stations
     .filter((station) => state.map.getBounds().pad(.15).contains([station.lat, station.lon]))
     .sort((a, b) => stationDistance(a, center) - stationDistance(b, center))
     .slice(0, 24);
-  renderStationList(visible, '近くの観測所');
+  renderStationList(visible, '地図の中心付近の観測所');
 }
 
 function normalizeSearch(value) {
@@ -3942,15 +4156,18 @@ function searchStations(query) {
   renderStationList(results, '検索結果');
 }
 
-function renderStationList(stations, title) {
+function renderStationList(stations, title, distanceFrom = null) {
   $('#resultTitle').textContent = title;
   $('#resultCount').textContent = stations.length;
-  $('#stationList').innerHTML = stations.length ? stations.map((station) => `
+  $('#stationList').innerHTML = stations.length ? stations.map((station) => {
+    const distance = distanceFrom ? formatStationDistance(geographicDistanceKm(station, distanceFrom)) : '';
+    return `
     <button class="station-item ${station.id === state.pendingStation?.id ? 'active' : ''}" type="button" data-station-id="${station.id}">
       <span class="mini-pin">⌖</span>
-      <span><strong>${escapeHtml(station.name)}</strong><small>${station.id} · ${station.altitude ?? '--'} m${stationCapability(station) ? ` · ${stationCapability(station)}` : ''}</small></span>
+      <span><strong>${escapeHtml(station.name)}</strong><small>${station.id} · ${station.altitude ?? '--'} m${stationCapability(station) ? ` · ${stationCapability(station)}` : ''}${distance ? ` · 現在地から ${distance}` : ''}</small></span>
       <span>›</span>
-    </button>`).join('') : '<p style="padding:20px;color:#7a8780;font-size:11px">該当する観測所がありません。</p>';
+    </button>`;
+  }).join('') : '<p style="padding:20px;color:#7a8780;font-size:11px">該当する観測所がありません。</p>';
   $$('.station-item').forEach((button) => button.addEventListener('click', () => {
     const station = state.stations.find((item) => item.id === button.dataset.stationId);
     if (station) selectPendingStation(station, true);
@@ -3991,8 +4208,14 @@ function confirmStation() {
     else loadComparisonWeather();
     return;
   }
+  const completingStartupSelection = state.startupStationSelection && !state.initialWeatherLoaded;
   state.station = state.pendingStation;
   localStorage.setItem('amegraph.station', state.station.id);
+  if (completingStartupSelection) {
+    state.startupStationSelection = false;
+    state.initialWeatherLoaded = true;
+    $('#stationClose').hidden = false;
+  }
   closeStationModal();
   populateComparisonStations();
   updateStationHeading();
@@ -4715,6 +4938,7 @@ function bindEvents() {
   $('#detailStationButton').addEventListener('click', () => openStationModal('primary'));
   $('#stationClose').addEventListener('click', closeStationModal);
   $('#stationConfirm').addEventListener('click', confirmStation);
+  $('#currentLocationButton').addEventListener('click', requestCurrentLocation);
   $('#stationSearch').addEventListener('input', (event) => searchStations(event.target.value));
   $('#stationSearch').addEventListener('keydown', (event) => {
     if (event.key === 'Enter') $('#stationList .station-item')?.click();
@@ -4830,8 +5054,9 @@ async function init() {
   setLoading(true, '観測地点一覧を読み込み中');
   setLoadingProgress(12, '観測地点を確認中');
   await loadStations();
-  setLoadingProgress(24, '最初の観測地点を準備中');
-  await loadWeather();
+  setLoadingProgress(100, '観測地点を選んでください');
+  setLoading(false);
+  openStationModal('primary', { startup: true });
 }
 
 init();
