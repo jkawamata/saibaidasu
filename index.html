@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f4f7f1">
-  <meta name="application-version" content="1.60">
+  <meta name="application-version" content="1.61">
   <meta name="license" content="CC BY">
   <meta name="description" content="気象庁アメダスの観測値と栽培期間の気象指標を見渡せるダッシュボード">
-  <title>栽培ダス V1.60 — 栽培気象ダッシュボード</title>
+  <title>栽培ダス V1.61 — 栽培気象ダッシュボード</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 
@@ -253,6 +253,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .library-item strong { display: block; color: #263a31; font-size: 12px; }
 .library-item small { display: block; margin-top: 4px; color: #6a7870; font-size: 10px; line-height: 1.55; }
 .license-footnote { margin: 16px 2px 0; color: #738078; font-size: 10px; line-height: 1.65; }
+.license-download { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border: 1px solid #b7cdbf; border-radius: 13px; background: linear-gradient(120deg, rgba(226,239,211,.72), rgba(255,255,252,.94)); }
+.license-download-button { min-width: 143px; min-height: 42px; padding: 8px 15px; border: 1px solid var(--green); border-radius: 10px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.4; cursor: pointer; box-shadow: 0 7px 16px rgba(29,92,69,.18); transition: .2s ease; }
+.license-download-button:hover { border-color: #164d3b; background: #164d3b; transform: translateY(-1px); }
+.license-download-button:focus-visible { outline: 3px solid rgba(86,177,130,.3); outline-offset: 3px; }
+.license-download-text { margin: 0; color: #405148; font-size: 12px; line-height: 1.7; }
 .reference-date-panel { width: min(620px, 100%); overflow: hidden; border: 1px solid rgba(255,255,255,.68); border-radius: 24px; background: #fbfcf8; box-shadow: var(--shadow); animation: rise .3s cubic-bezier(.2,.8,.2,1); }
 .reference-date-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 25px 28px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(115deg, rgba(220,236,200,.58), rgba(251,252,248,.94)); }
 .reference-date-modal-head h2 { margin: 8px 0 0; font-size: 27px; line-height: 1.15; letter-spacing: -.045em; }
@@ -676,6 +681,8 @@ tbody tr:hover { background: #f6f8f2; }
   .license-grid { grid-template-columns: 1fr; gap: 11px; }
   .license-section.full { grid-column: auto; }
   .license-section { padding: 15px; }
+  .license-download { grid-template-columns: 1fr; align-items: stretch; }
+  .license-download-button { width: 100%; }
   .reference-date-modal { padding: 16px; }
   .reference-date-panel { max-height: calc(100vh - 32px); overflow: auto; border-radius: 18px; }
   .reference-date-modal-head { padding: 21px 20px 17px; }
@@ -885,7 +892,7 @@ tbody tr:hover { background: #f6f8f2; }
     <div class="brand-zone">
       <button class="brand" id="aboutOpen" type="button" aria-label="栽培ダスについて" aria-haspopup="dialog" aria-controls="aboutModal">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><b>栽培ダス</b><small>CULTIVATION WEATHER VIEW · V1.60</small></span>
+        <span><b>栽培ダス</b><small>CULTIVATION WEATHER VIEW · V1.61</small></span>
       </button>
       <div class="reference-date" id="referenceDateControl">
         <button class="reference-date-button" id="referenceDateButton" type="button" aria-label="今日として扱う日を変更" aria-describedby="referenceDateHint" aria-haspopup="dialog" aria-controls="referenceDateModal">
@@ -1082,7 +1089,7 @@ tbody tr:hover { background: #f6f8f2; }
   </div>
 
   <div class="modal license-modal" id="licenseModal" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle" hidden>
-    <article class="license-panel">
+    <article class="license-panel" id="licensePanel">
       <header class="license-head">
         <div>
           <span class="modal-kicker">NETWORK &amp; LICENSE</span>
@@ -1179,6 +1186,10 @@ tbody tr:hover { background: #f6f8f2; }
           </section>
         </div>
         <p class="license-footnote">確認日：2026年8月27日。この表示は利用条件の要点を分かりやすくまとめたものです。正確な条件と最新情報は、各提供元のリンク先を確認してください。</p>
+        <div class="license-download">
+          <button class="license-download-button" id="licenseDownloadButton" type="button" aria-describedby="licenseDownloadText">端末にダウンロード</button>
+          <p class="license-download-text" id="licenseDownloadText">このアプリはHTMLファイル１個だけで動作します。端末にダウンロードすれば、ご自身の端末で自由に改変することができます。ぜひバイブコーディング等で改変してみてください。</p>
+        </div>
       </div>
     </article>
   </div>
@@ -1979,12 +1990,14 @@ tbody tr:hover { background: #f6f8f2; }
     throw new Error('対応していないデータ要求です');
   }
 
-  globalThis.SaibaiDasStandalone = { request, version: '1.60' };
+  globalThis.SaibaiDasStandalone = { request, version: '1.61' };
 }());
 
 </script>
 <script>
 /* global Chart, L */
+
+const downloadableAppHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
 
 const METRICS = {
   temperature: { name: '気温', unit: '℃', color: '#e8753d', key: 'temperature', digits: 1 },
@@ -3863,6 +3876,7 @@ function closeAboutModal() {
 
 function openLicenseModal() {
   $('#licenseModal').hidden = false;
+  $('#licensePanel').scrollTop = 0;
   updateBodyLock();
   requestAnimationFrame(() => $('#licenseClose').focus());
 }
@@ -3871,6 +3885,19 @@ function closeLicenseModal() {
   $('#licenseModal').hidden = true;
   updateBodyLock();
   $('#licenseInfoButton').focus();
+}
+
+function downloadAppHtml() {
+  const blob = new Blob([downloadableAppHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'saibaidas_v1.61.html';
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function setLocationStatus(message, type = '') {
@@ -4927,6 +4954,7 @@ function bindEvents() {
   $('#aboutClose').addEventListener('click', closeAboutModal);
   $('#licenseInfoButton').addEventListener('click', openLicenseModal);
   $('#licenseClose').addEventListener('click', closeLicenseModal);
+  $('#licenseDownloadButton').addEventListener('click', downloadAppHtml);
   $('#referenceDateButton').addEventListener('click', openReferenceDateModal);
   $('#referenceDateClose').addEventListener('click', () => closeReferenceDateModal());
   $('#referenceDateCancel').addEventListener('click', () => closeReferenceDateModal());
